@@ -14,6 +14,10 @@ function(add_example file)
     add_executable(${NAME} ${file})
     target_link_libraries(${NAME} PRIVATE ${PARENT_PROJECT_NAME})
 
+    # ---- Scan for modules
+
+    set_target_properties(${NAME} PROPERTIES CXX_SCAN_FOR_MODULES ON)
+
     add_custom_target(
         ${PROJECT_NAME}-run-${NAME}
         COMMAND ${NAME}

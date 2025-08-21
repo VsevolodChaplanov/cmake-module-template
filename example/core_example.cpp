@@ -1,7 +1,4 @@
-#include <my_project/core/core.hpp>
 #include <iostream>
+import my_project;
 
-auto main() -> int {
-    hello_example();
-    return 0;
-}
+int main() { std::cout << my_project::get_message(); }

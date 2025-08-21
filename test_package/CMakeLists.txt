@@ -12,3 +12,7 @@ find_package(my_project CONFIG REQUIRED COMPONENTS core utility)
 # ---- all -----
 add_executable(${PROJECT_NAME} src/conan_package_test.cpp) # same as for core component
 target_link_libraries(${PROJECT_NAME} PRIVATE fmt::fmt my_project::my_project)
+
+# ---- Scan for modules
+
+set_target_properties(${PROJECT_NAME} PROPERTIES CXX_SCAN_FOR_MODULES ON)

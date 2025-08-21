@@ -94,23 +94,21 @@ generate_export_header(${PROJECT_NAME} EXPORT_FILE_NAME
 
 # ---- Collect sources
 
-file(GLOB LIBRARY_INCLUDES ${PROJECT_SOURCE_DIR}/include/${PROJECT_NAME}/${PROJECT_NAME}/*.hpp)
-file(GLOB LIBRARY_SOURCES ${PROJECT_SOURCE_DIR}/src/*.cpp)
+file(GLOB LIBRARY_SOURCES ${PROJECT_SOURCE_DIR}/modules/*.cppm)
 
 # ---- Set target sources
 
 # cmake-format: off
 target_sources(
     ${PROJECT_NAME}
-    PUBLIC FILE_SET ${PROJECT_NAME}_Headers
-           TYPE HEADERS
-           BASE_DIRS ${PROJECT_SOURCE_DIR}/include
-           FILES ${LIBRARY_INCLUDES}
+    PUBLIC FILE_SET ${PROJECT_NAME}_Modules
+           TYPE CXX_MODULES
+           BASE_DIRS ${PROJECT_SOURCE_DIR}/modules
+           FILES ${LIBRARY_SOURCES}
     PUBLIC FILE_SET ${PROJECT_NAME}_GeneratedHeaders
            TYPE HEADERS
            BASE_DIRS ${PROJECT_BINARY_DIR}/include
-           FILES ${PROJECT_BINARY_DIR}/include/${PROJECT_NAME}/exports/exports.hpp
-    PRIVATE ${LIBRARY_SOURCES})
+           FILES ${PROJECT_BINARY_DIR}/include/${PROJECT_NAME}/exports/exports.hpp)
 # cmake-format: on
 
 # ---- Set target include dirs
@@ -189,7 +187,7 @@ if(NOT CMAKE_SKIP_INSTALL_RULES AND NOT ${PROJECT_NAME}_SKIP_INSTALL_RULES)
         RUNTIME COMPONENT Runtime
         LIBRARY COMPONENT Runtime NAMELINK_COMPONENT Development
         ARCHIVE COMPONENT Development
-        FILE_SET ${PROJECT_NAME}_Headers COMPONENT Development
+        FILE_SET ${PROJECT_NAME}_Modules DESTINATION ${CMAKE_INSTALL_INCLUDEDIR} COMPONENT Development
         FILE_SET ${PROJECT_NAME}_GeneratedHeaders COMPONENT Development)
     # cmake-format: on
 endif()

@@ -1,3 +1,4 @@
-#include <my_project/core/core.hpp>
+#include <iostream>
+import my_project;
 
-int main() { hello_example(); }
+int main() { std::cout << my_project::get_message(); }
